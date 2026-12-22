@@ -71,3 +71,17 @@ In the local application anyone with a booking UUID can manage its active hold. 
 ## Browser preview
 
 The preview uses the same interface with an [in-memory adapter](docs/demo.js). After changing the Spring web assets, run `node scripts/pages.cjs` and `node scripts/check-demo.cjs` from the project root. GitHub Pages serves the committed `docs/` directory.
+
+## Hosting the full demo
+
+[render.yaml](render.yaml) defines a single free Docker web service with manual deploys. It serves both the UI and API. Use a dedicated empty PostgreSQL database for this public demo. All visitors share its seat inventory.
+
+For a no-spend setup, use a [Render Free](https://render.com/docs/free) workspace without a payment method and a [Neon Free](https://neon.com/pricing) project. Create a Render Blueprint from the repository and supply these values in the dashboard only.
+
+| Variable | Value |
+| --- | --- |
+| `DB_URL` | `jdbc:postgresql://<direct-host>/<database>?sslmode=verify-full&sslfactory=org.postgresql.ssl.DefaultJavaSSLFactory` |
+| `DB_USER` | Database role with schema creation privileges |
+| `DB_PASSWORD` | Database role password |
+
+Keep credentials out of the JDBC URL and Git. After deployment, check `/api/screenings` and try the two-tab reservation test on the service URL. Free services may sleep or stop at usage limits.

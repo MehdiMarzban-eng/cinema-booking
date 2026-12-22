@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: marquee-cinema-booking
+    runtime: docker
+    plan: free
+    autoDeployTrigger: "off"
+    healthCheckPath: /
+    envVars:
+      - key: APP_BIND
+        value: "0.0.0.0"
+      - key: JAVA_TOOL_OPTIONS
+        value: "-Xmx220m -XX:ActiveProcessorCount=1"
+      - key: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
+        value: "4"
+      - key: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
+        value: "0"
+      - key: SPRING_DATASOURCE_HIKARI_IDLE_TIMEOUT
+        value: "60000"
+      - key: DB_URL
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
