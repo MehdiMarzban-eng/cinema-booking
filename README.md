@@ -1,5 +1,7 @@
 # Marquee · Cinema booking
 
+**[Try the interactive demo](https://mehdimarzban-eng.github.io/cinema-booking/)** · Choose a film, hold seats and confirm a ticket. The GitHub Pages preview simulates bookings within one tab. Refresh to reset. Run the full application locally to try concurrent reservations across browsers.
+
 What happens when eight people try to reserve the same two seats? Marquee uses PostgreSQL row locks to give one customer the entire reservation. The other seven receive an HTTP 409 and an updated seat map in the browser.
 
 Java 21 · Spring Boot · Spring JDBC · PostgreSQL · Flyway · Docker Compose
@@ -64,4 +66,8 @@ mvn verify
 
 This is a new AI-assisted implementation inspired by a collaborative undergraduate cinema project. It uses original demo data and artwork. The original coursework, credentials and compiled binaries are excluded.
 
-This is a local demonstration. Anyone with a booking UUID can manage its active hold. There are no customer accounts, payment processing or email deliveries. Refreshing the browser loses the current hold reference, and unconfirmed seats become available at expiry.
+In the local application anyone with a booking UUID can manage its active hold. There are no customer accounts, payment processing or email deliveries. Refreshing the browser loses the current hold reference, and unconfirmed seats become available at expiry.
+
+## Browser preview
+
+The preview uses the same interface with an [in-memory adapter](docs/demo.js). After changing the Spring web assets, run `node scripts/pages.cjs` and `node scripts/check-demo.cjs` from the project root. GitHub Pages serves the committed `docs/` directory.
