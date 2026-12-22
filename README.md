@@ -1,6 +1,8 @@
 # Marquee · Cinema booking
 
-**[Try the interactive demo](https://mehdimarzban-eng.github.io/cinema-booking/)** · Choose a film, hold seats and confirm a ticket. The GitHub Pages preview simulates bookings within one tab. Refresh to reset. Run the full application locally to try concurrent reservations across browsers.
+**[Try the live Spring Boot app](https://marquee-cinema-booking.onrender.com/)** · [Instant browser preview](https://mehdimarzban-eng.github.io/cinema-booking/)
+
+The live app shares seat inventory across visitors through PostgreSQL. The free server may take a minute or more to wake up. The instant preview simulates bookings in one tab and resets on refresh.
 
 What happens when eight people try to reserve the same two seats? Marquee uses PostgreSQL row locks to give one customer the entire reservation. The other seven receive an HTTP 409 and an updated seat map in the browser.
 
