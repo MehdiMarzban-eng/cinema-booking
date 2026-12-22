@@ -1,0 +1,28 @@
+services:
+  database:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: cinema
+      POSTGRES_DB: cinema
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-local-demo-only}
+    volumes:
+      - cinema-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cinema -d cinema"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      DB_URL: jdbc:postgresql://database:5432/cinema
+      DB_PASSWORD: ${DB_PASSWORD:-local-demo-only}
+      APP_BIND: 0.0.0.0
+    depends_on:
+      database:
+        condition: service_healthy
+
+volumes:
+  cinema-data:

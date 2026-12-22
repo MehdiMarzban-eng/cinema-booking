@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marquee · Cinema bookings</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<header><strong><i>✳</i> MARQUEE</strong><span>Calgary &nbsp; / &nbsp; Demo cinema</span></header>
+<main>
+  <h1>Now showing</h1>
+  <div id="films" aria-label="Films"></div>
+  <section id="booking" hidden>
+    <div class="panel">
+      <div class="row"><h2>Choose seats</h2><span id="hall"></span></div>
+      <div class="screen">SCREEN</div>
+      <div id="map" aria-label="Seat map"></div>
+      <div class="legend"><span>Available</span><span>Selected</span><span>Taken</span></div>
+    </div>
+    <aside>
+      <h2 id="title"></h2>
+      <label for="show">Showtime · Calgary time</label>
+      <select id="show"></select>
+      <div class="row"><span>Seats</span><b id="chosen"></b></div>
+      <div class="row"><span>Total · CAD</span><b id="price"></b></div>
+      <p role="status" id="message"></p>
+      <button id="action">Hold seats</button>
+      <button id="cancel" hidden>Release seats</button>
+      <small>Demo only. No payment or personal details required.</small>
+    </aside>
+  </section>
+  <p id="loading" role="status">Loading screenings…</p>
+</main>
+</body></html>
